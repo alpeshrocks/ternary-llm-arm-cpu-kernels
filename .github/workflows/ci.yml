@@ -15,7 +15,7 @@ concurrency:
 jobs:
   check:
     # Apple Silicon runner: the NEON kernels need ARM64 with the dot-product extension.
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
