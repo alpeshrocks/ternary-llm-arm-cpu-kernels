@@ -1,0 +1,8 @@
+{"dynamic_per_256": 537, "kernel": "bitcos_neon", "kind": "icount", "loop_body": 63, "per_32_weights": 67.12, "static": 96, "target": "arm64-neon"}
+{"dynamic_per_256": 489, "kernel": "bitcos_neon_gather", "kind": "icount", "loop_body": 56, "per_32_weights": 61.12, "static": 97, "target": "arm64-neon"}
+{"dynamic_per_256": 600, "kernel": "bitcos_neon_pdeplut", "kind": "icount", "loop_body": 71, "per_32_weights": 75.0, "static": 103, "target": "arm64-neon"}
+{"dynamic_per_256": 101, "kernel": "tq1_neon", "kind": "icount", "loop_body": 0, "per_32_weights": 12.62, "static": 101, "target": "arm64-neon"}
+{"dynamic_per_256": 57, "kernel": "tq2_neon", "kind": "icount", "loop_body": 0, "per_32_weights": 7.12, "static": 57, "target": "arm64-neon"}
+{"dynamic_per_256": 233, "kernel": "bitcos_avx2", "kind": "icount", "loop_body": 0, "per_32_weights": 29.12, "static": 233, "target": "x86_64-avx2"}
+{"dynamic_per_256": 135, "kernel": "tq1_avx2", "kind": "icount", "loop_body": 0, "per_32_weights": 16.88, "static": 135, "target": "x86_64-avx2"}
+{"dynamic_per_256": 54, "kernel": "tq2_avx2", "kind": "icount", "loop_body": 0, "per_32_weights": 6.75, "static": 54, "target": "x86_64-avx2"}

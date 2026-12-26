@@ -1,0 +1,17 @@
+Storage per weight for a 6912 x 2560 ternary matrix with 42% zeros
+(42.19% is the zero density the paper reports for BitNet b1.58 2B4T):
+
+  tq2     2.0625 bits/weight in total, 2.0000 for the codes alone
+  tq1     1.6875 bits/weight in total, 1.6250 for the codes alone
+  bitcos  1.6544 bits/weight in total, 1.5781 for the codes alone
+  q4_0    4.5000 bits/weight in total, 4.0000 for the codes alone
+
+Correctness: every kernel against its scalar reference on 20 random matrices
+  200 of 200 kernel checks passed (ternary kernels must match bit for bit)
+
+Stored timing results (results/*.jsonl, made by `make sweep`):
+
+  - Storage: BITCOS wins once enough weights are zero. For a 6912x2560 layer it overtakes five-trit packing at a zero density between 0.375 and 0.400. At 40% zeros it needs 1.676 bits per weight against 1.688 for five-trit and 2.0625 for 2-bit, counting scales, row offsets and padding.
+  - Speed: on NEON the smaller file does not make a faster kernel. With 4 threads reading weights from DRAM, the best BITCOS kernel ran at 0.33 to 0.45 times the speed of five-trit and 0.21 to 0.33 times the speed of 2-bit across all shapes and zero densities from 0.30 to 0.60 (above 1 would mean faster).
+  - Why: the kernel is limited by instructions, not memory. NEON has no bit-deposit (pdep) and no mask registers, so placing the compacted sign bits is expensive: the leanest NEON BITCOS kernel executes 61 instructions per 32 weights, against 13 for five-trit and 7 for 2-bit (the AVX2 version with hardware pdep needs 29). One core decodes 16.2 G weights/s of BITCOS (3.4 GB/s) against 73.5 G weights/s for 2-bit; the best measured read bandwidth was 90 GB/s, so BITCOS would need about 26 cores to become memory-bound.
+  - Post-hoc ternarized Qwen2.5 weights have fewer zeros than trained ternary models. Absmean ternarization with one scale per tensor gave weighted zero densities of qwen2.5-0.5b 0.350, qwen2.5-1.5b 0.347; the paper reports 0.30 to 0.51 for 29 trained ternary models.
